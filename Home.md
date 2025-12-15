@@ -40,6 +40,8 @@ SkyHuntCore is a Skyblock plugin featuring a unique progression system based on 
 - Collect custom-textured mob heads from kills
 - Unlock heads by completing missions
 - Sell heads for in-game currency via Vault integration
+- Fully configurable heads with custom textures from config
+- Auto-paginated GUI supports unlimited heads
 
 **Economy Integration**
 - Full Vault support for economy transactions

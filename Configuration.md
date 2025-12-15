@@ -21,7 +21,7 @@ The configuration is organized into several main sections:
 3. [Island Settings](#island-settings)
 4. [Database](#database-configuration)
 5. [Levels & Missions](#levels-and-missions)
-6. [Head Prices](#head-prices)
+6. [Mob Heads](#mob-heads-configuration)
 7. [Messages](#messages)
 
 ---
@@ -274,59 +274,118 @@ Example Level 11:
 
 ---
 
-## Head Prices
+## Mob Heads Configuration
 
-Configure how much each mob head sells for:
+**NEW in 1.0.0:** Fully configurable mob heads with custom textures!
+
+Configure all mob heads, prices, and textures in one place:
+
+```yaml
+heads:
+  # ============ PASSIVE MOBS ============
+  PIG:
+    price: 50.0
+    texture: "http://textures.minecraft.net/texture/621668ef7cb79dd9c22ce3d1f3f4cb6e2559893b6df4a469514e667c16aa4"
+  
+  COW:
+    price: 75.0
+    texture: "http://textures.minecraft.net/texture/5d6c6eda942f7f5f71c3161c7306f4aed307d82895f9d2b07ab4525718edc5"
+  
+  # ============ HOSTILE MOBS ============
+  ZOMBIE:
+    price: 100.0
+    texture: "http://textures.minecraft.net/texture/56fc854bb84cf4b7697297973e02b79bc10698460b51a639c60e5e417734e11"
+  
+  SKELETON:
+    price: 125.0
+    texture: "http://textures.minecraft.net/texture/34d1f24f6039f23faf063e3065b5655e7713f035e074f46d48c111892f76b4c9"
+```
+
+### Pricing Guidelines
+
+**Passive Mobs** (25-75):
+- Easy to farm
+- Low risk
+- Common spawns
+- Examples: PIG, COW, CHICKEN, SHEEP
+
+**Hostile Mobs** (75-150):
+- Moderate difficulty
+- Combat required
+- Common in overworld
+- Examples: ZOMBIE, SKELETON, CREEPER, SPIDER
+
+**Nether Mobs** (200-500):
+- Higher difficulty
+- Requires nether access
+- Less common
+- Examples: BLAZE, PIGLIN, GHAST, MAGMA_CUBE
+
+**Boss/Rare Mobs** (1000+):
+- Very difficult
+- Rare spawns or bosses
+- High reward
+- Examples: WITHER, ENDER_DRAGON
+
+### Finding Head Textures
+
+**Step-by-Step Guide:**
+
+1. **Visit [minecraft-heads.com](https://minecraft-heads.com)**
+2. **Search** for the mob (e.g., "pig", "zombie", "wither")
+3. **Click** on the head design you want
+4. **Find** the texture value:
+   - Look for "Minecraft URL" section
+   - Or check the give command for the texture hash
+5. **Copy** the hash (long string after `/texture/`)
+6. **Paste** into config following the format above
+
+**Example:**
+```
+URL: http://textures.minecraft.net/texture/621668ef7cb79dd9c22ce3d1f3f4cb6e2559893b6df4a469514e667c16aa4
+                                           ^--- Copy this hash ---^
+```
+
+### Adding New Heads
+
+**Quick Add:**
+
+```yaml
+heads:
+  LLAMA:
+    price: 85.0
+    texture: "http://textures.minecraft.net/texture/YOUR_HASH_HERE"
+  
+  PARROT:
+    price: 95.0
+    texture: "http://textures.minecraft.net/texture/YOUR_HASH_HERE"
+```
+
+Then run: `/skyhunt reload`
+
+**Features:**
+- ✅ Automatic GUI pagination (28 heads per page)
+- ✅ Custom textures from minecraft-heads.com
+- ✅ No plugin recompilation needed
+- ✅ Hot-reloadable with `/skyhunt reload`
+- ✅ Backward compatible with old `head-prices` format
+
+**Requirements:**
+- Must use valid Bukkit EntityType names
+- Texture URL must be from `textures.minecraft.net`
+- Should also add HeadHunting mission for progression
+
+### Legacy Format
+
+Old format still supported:
 
 ```yaml
 head-prices:
   PIG: 50.0
   COW: 75.0
-  CHICKEN: 40.0
-  SHEEP: 60.0
-  ZOMBIE: 100.0
-  SKELETON: 125.0
-  CREEPER: 150.0
-  SPIDER: 110.0
-  ENDERMAN: 500.0
-  BLAZE: 750.0
-  WITHER_SKELETON: 1000.0
 ```
 
-### Pricing Guidelines
-
-**Passive Mobs** (50-75):
-- Easy to farm
-- Low risk
-- Common spawns
-
-**Hostile Mobs** (100-150):
-- Moderate difficulty
-- Combat required
-- Common in overworld
-
-**Nether Mobs** (500-750):
-- Higher difficulty
-- Requires nether access
-- Less common
-
-**Boss/Rare Mobs** (1000+):
-- Very difficult
-- Rare spawns
-- High reward
-
-### Adding Custom Prices
-
-Any mob with a defined price can drop heads. To add a new mob:
-
-```yaml
-head-prices:
-  POLAR_BEAR: 200.0
-  DOLPHIN: 300.0
-  PHANTOM: 400.0
-```
-
-**Note:** Mob must also be included in a HeadHunting mission to be unlockable.
+**Note:** Legacy format uses hardcoded textures. Use new `heads:` format for custom textures!
 
 ---
 

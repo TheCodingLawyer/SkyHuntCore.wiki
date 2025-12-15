@@ -68,22 +68,30 @@ Open the heads collection interface:
 ```
 
 The GUI shows:
-- All available mob heads
+- All available mob heads (automatically paginated)
 - Locked vs Unlocked status
-- Head prices
-- Custom textures
+- Current inventory count
+- Head prices with value calculations
+- Custom textures loaded from config
 
 **Display:**
-- **Unlocked:** White name, full color texture
-- **Locked:** Gray name, grayed texture
+- **Unlocked:** Green name, full color texture
+- **Locked:** Gray name, darkened texture
+
+**Pagination:**
+- 28 heads per page (4 rows × 7 columns)
+- Navigation arrows to browse pages
+- Supports unlimited heads from config
 
 ### Head Information
 
-Click a head to see:
-- Mob name
-- Sell price
-- Unlock status
-- How to sell
+Hover over a head to see:
+- Mob name (formatted)
+- Unlock status (✓ or ✗)
+- Sell price per head
+- How many you own
+- Total value of owned heads
+- Selling instructions
 
 ---
 
@@ -152,19 +160,27 @@ Each mob type has a configured price:
 
 ### Selling Process
 
+**Action Bar Guide:**
+When holding a mob head, an action bar appears showing:
+```
+⚡ 15x Pig Head | Right-Click sell 1 | Shift+Right-Click sell ALL (15) ⚡
+```
+
 **Single Head:**
 1. Hold head in main hand
 2. Right-click in air or on block
 3. Head disappears from inventory
 4. Money added to balance
-5. Message: "Sold 1x PIG head for $50!"
+5. Message: "Sold 1x Pig head for $50!"
 
-**Bulk Selling:**
+**Bulk Selling (ALL):**
 1. Hold any head of desired type
 2. Shift + Right-click
-3. All heads of that type sold
+3. **ALL heads of that type from entire inventory** sold
 4. Money added to balance
-5. Message: "Sold 15x PIG heads for $750!"
+5. Message: "Sold 15x Pig heads for $750!"
+
+**Note:** Heads GUI is display-only. To sell, hold the head in your hand!
 
 ### Selling Requirements
 
@@ -185,32 +201,65 @@ Each mob type has a configured price:
 
 ### Custom Textures
 
-Each mob head has a unique custom texture:
+Each mob head has a unique custom texture fully configurable in `config.yml`:
 
-- High-quality mob head designs
+- High-quality mob head designs from minecraft-heads.com
 - Matches mob appearance
-- Uses Minecraft texture format
+- Direct Mojang texture server URLs
 - Visible in inventory and when placed
+
+### Configuring Textures
+
+**In config.yml:**
+```yaml
+heads:
+  PIG:
+    price: 50.0
+    texture: "http://textures.minecraft.net/texture/621668ef7cb79dd9c22ce3d1f3f4cb6e2559893b6df4a469514e667c16aa4"
+```
+
+**Finding Textures:**
+1. Visit [minecraft-heads.com](https://minecraft-heads.com)
+2. Search for the mob (e.g., "skeleton", "wither")
+3. Click on the head you want
+4. Look for "Minecraft URL" or texture value
+5. Copy the hash after `/texture/`
+6. Paste into config.yml
+
+**Alternative Sources:**
+- [freshcoal.com/heads](https://freshcoal.com/heads)
+- [mineskin.org](https://mineskin.org)
 
 ### Texture System
 
 **How It Works:**
-1. Base64-encoded texture data
-2. References Mojang texture servers
+1. Loaded from config.yml on startup
+2. References Mojang texture servers via direct URLs
 3. Applied using Paper's PlayerProfile API
-4. Cached for performance
+4. No resource pack needed
 
 **Requirements:**
 - Paper 1.18+ (for custom textures)
+- Valid texture URLs from Mojang servers
 - Internet connection (for texture loading)
-- No resource pack needed
 
-### Fallback Textures
+### Adding New Heads
 
-If custom textures fail:
-- Uses generic player head
-- Still functional for selling
-- Check console for texture errors
+Simply edit config.yml:
+```yaml
+heads:
+  LLAMA:
+    price: 85.0
+    texture: "http://textures.minecraft.net/texture/YOUR_HASH_HERE"
+```
+
+Then reload: `/skyhunt reload`
+
+**The head will automatically:**
+- Appear in the Heads GUI
+- Be sellable by players
+- Have the custom texture
+- Support pagination
 
 ---
 
@@ -343,48 +392,66 @@ Example:
 
 ## Head Configuration
 
-### Configuring Prices
+### Configuring Heads
 
-Edit `config.yml`:
+Edit `config.yml` using the new configurable format:
 
 ```yaml
-head-prices:
-  PIG: 50.0
-  COW: 75.0
-  ZOMBIE: 100.0
-  ENDERMAN: 500.0
+heads:
+  PIG:
+    price: 50.0
+    texture: "http://textures.minecraft.net/texture/621668ef7cb79dd9c22ce3d1f3f4cb6e2559893b6df4a469514e667c16aa4"
+  
+  COW:
+    price: 75.0
+    texture: "http://textures.minecraft.net/texture/5d6c6eda942f7f5f71c3161c7306f4aed307d82895f9d2b07ab4525718edc5"
 ```
 
 **Pricing Guidelines:**
-- Common mobs: 25-100
-- Uncommon mobs: 100-500
-- Rare mobs: 500-1000
+- Passive mobs: 25-75
+- Hostile mobs: 75-150
+- Nether mobs: 200-500
 - Boss mobs: 1000+
+
+**Balance Considerations:**
+- Lower prices = faster sales, more grinding
+- Higher prices = slower accumulation, more valuable
+- Match your server's economy scale
 
 ### Adding Custom Heads
 
-Add new mob types:
+**Easy 5-Step Process:**
 
+1. Visit [minecraft-heads.com](https://minecraft-heads.com)
+2. Search for mob (e.g., "parrot", "panda")
+3. Copy the texture hash from the URL
+4. Add to `config.yml`:
 ```yaml
-head-prices:
-  POLAR_BEAR: 200.0
-  DOLPHIN: 300.0
-  PHANTOM: 400.0
+PARROT:
+  price: 120.0
+  texture: "http://textures.minecraft.net/texture/YOUR_HASH_HERE"
 ```
+5. Reload: `/skyhunt reload`
 
 **Requirements:**
-- Must also add to HeadHunting mission
-- Must use valid EntityType name
-- Texture will use fallback if not defined
+- Must use valid Bukkit EntityType name
+- Texture URL must be from Mojang servers
+- Should also add HeadHunting mission for progression
 
-### Texture Configuration
+**Supported Formats:**
+- New format: `heads.MOB.price` and `heads.MOB.texture`
+- Legacy format: `head-prices.MOB` (textures hardcoded)
 
-Textures are hardcoded in plugin for quality.
+### Mass Head Import
 
-To add custom textures:
-1. Get base64 texture data
-2. Modify HeadService.java
-3. Recompile plugin
+To add many heads at once:
+
+1. Open `config.yml`
+2. Find the `heads:` section
+3. Copy/paste multiple head entries
+4. Save file
+5. Run `/skyhunt reload`
+6. GUI automatically paginates!
 
 ---
 
