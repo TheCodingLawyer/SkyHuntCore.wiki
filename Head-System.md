@@ -38,8 +38,9 @@ After unlocking, heads drop randomly when killing that mob type:
 
 - Small drop chance per kill
 - Head is a player skull with custom mob texture
-- Message appears: "+1 PIG head"
+- **Silent drops** (no chat spam) - NEW in 1.0.1
 - Head goes directly to inventory
+- **Heads stack automatically** for easy storage
 
 ### 3. Sell Heads
 
@@ -115,6 +116,30 @@ Hover over a head to see:
 - Custom texture matching mob
 - Persistent data identifying mob type
 - Lore showing sell price
+- **NEW in 1.0.1:** Heads are stackable! (up to 64)
+
+### Stackable Heads (NEW in 1.0.1)
+
+**Mob heads now stack automatically!**
+
+**Benefits:**
+- **Less Inventory Space**: 64 heads in 1 slot
+- **Easier Storage**: Single chest holds thousands
+- **Bulk Selling**: Sell entire stacks instantly
+- **Better Organization**: Cleaner inventory management
+
+**How It Works:**
+- Each mob type uses consistent UUID
+- Heads of same type automatically stack
+- Works with chest storage
+- Compatible with hoppers
+- No configuration needed
+
+**Example:**
+```
+Before: 10 pig heads = 10 inventory slots
+Now: 10 pig heads = 1 inventory slot (stack of 10)
+```
 
 ### Increasing Drops
 

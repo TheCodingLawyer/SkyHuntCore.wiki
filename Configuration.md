@@ -106,6 +106,8 @@ island:
   height: 64
   starting-level: 1
   max-level: 10
+  border-size: 256      # NEW in 1.0.1
+  clear-radius: 150     # NEW in 1.0.1
 ```
 
 ### Options
@@ -118,6 +120,8 @@ island:
 | `height` | Integer | `64` | Y-level for island generation |
 | `starting-level` | Integer | `1` | Initial island level for new players |
 | `max-level` | Integer | `10` | Maximum island level |
+| `border-size` | Integer | `256` | **NEW** World border size around each island (0 = disabled) |
+| `clear-radius` | Integer | `150` | **NEW** Radius to clear blocks when island is deleted |
 
 ### Island Generation
 
@@ -130,12 +134,67 @@ island:
 - Generates a simple platform using `default-size`
 - Platform consists of: Bedrock base, Stone, Dirt, Grass top layer
 
+### World Border (NEW in 1.0.1)
+
+**Configure per-island world borders:**
+
+```yaml
+border-size: 256  # Creates 256x256 border around each island
+```
+
+**Features:**
+- **Per-Player Borders**: Each player gets their own world border
+- **Independent**: Doesn't affect global world border
+- **Configurable**: Set any size or disable with 0
+- **Automatic**: Applied when island is created/teleported to
+
+**Recommended Sizes:**
+- **Small Islands**: 128x128 (for compact builds)
+- **Medium Islands**: 256x256 (default, balanced)
+- **Large Islands**: 512x512 (for expansive builds)
+- **Unlimited**: 0 (disables border)
+
+**Why Use Borders:**
+- Prevents players from wandering too far
+- Keeps builds focused on island
+- Reduces chunk loading
+- Improves performance
+
+### Island Deletion (NEW in 1.0.1)
+
+**Physical block clearing when islands are deleted:**
+
+```yaml
+clear-radius: 150  # Clears 150 block radius when island deleted
+```
+
+**Features:**
+- **Complete Cleanup**: Removes all blocks from world
+- **Configurable Radius**: Adjust based on island size
+- **Performance**: Prevents world bloat
+- **Fresh Starts**: Clean slate for new islands
+
+**How It Works:**
+1. Player confirms deletion in GUI
+2. Database entries removed
+3. All blocks within radius cleared to air
+4. Coordinate released for new islands
+5. Player teleported to spawn
+
+**Recommended Radius:**
+- Match your `spacing` value
+- Typical: 100-200 blocks
+- Ensure complete coverage of builds
+
+**Note:** Operation is irreversible! Confirmation GUI prevents accidents.
+
 ### Spacing Algorithm
 
 Islands are placed using a square-spiral algorithm:
 - First island at 0,0
 - Subsequent islands spiral outward
 - Spacing prevents overlap and ensures even distribution
+- Coordinates persisted to database (survives restarts)
 
 ---
 

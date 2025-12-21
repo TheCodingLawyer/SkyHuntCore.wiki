@@ -613,3 +613,5 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON skyhunt.* TO 'skyhunt_user'@'localhost';
 
 **Next:** [Configuration Guide](Configuration) | [Troubleshooting](Troubleshooting)
 
+
+
